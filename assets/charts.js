@@ -10,6 +10,7 @@
     accentMid: css('--accent-mid'), context: css('--context'), context2: css('--context-2'),
     surface: css('--surface'), highlight: css('--highlight'), highlightLine: css('--highlight-line'),
     onFill: css('--on-fill'), onLight: css('--on-light'), onContext: css('--on-context'),
+    inkSoft: css('--ink-soft'),
   });
 
   function el(tag, attrs, parent) {
@@ -44,7 +45,7 @@
   const measure = (() => {
     const cv = document.createElement('canvas').getContext('2d');
     return (str, size, weight) => {
-      cv.font = `${weight || 400} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+      cv.font = `${weight || 400} ${size}px ${getComputedStyle(document.body).fontFamily}`;
       return cv.measureText(str).width;
     };
   })();
@@ -135,6 +136,8 @@
   // ---------- 2. line chart (SNAP trend) ----------
   function line(container, pts, opts) {
     const c = C();
+    // trend lines are not money the line funds, so they can be drawn in ink instead of the accent
+    const ink = opts.tone === 'ink' ? c.ink : c.accent, soft = opts.tone === 'ink' ? c.inkSoft : c.accentSoft;
     const H = opts.height || 300;
     const { s, w } = svgFor(container, H);
     const m = { l: 62, r: opts.right || 130, t: 16, b: 34 };
@@ -161,27 +164,29 @@
     let d = '', a = '';
     pts.forEach((p, i) => { d += (i ? 'L' : 'M') + X(i) + ',' + Y(p.v); });
     a = d + `L${X(pts.length - 1)},${Y(ymin)}L${X(0)},${Y(ymin)}Z`;
-    el('path', { d: a, fill: c.accentSoft, stroke: 'none' }, s);
-    el('path', { d, fill: 'none', stroke: c.accent, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
+    el('path', { d: a, fill: soft, stroke: 'none' }, s);
+    el('path', { d, fill: 'none', stroke: ink, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
     // end labels: first and last
     const first = pts[0], last = pts[pts.length - 1];
     [[0, first], [pts.length - 1, last]].forEach(([i, p]) => {
-      el('circle', { cx: X(i), cy: Y(p.v), r: 4.5, fill: c.accent, stroke: c.surface, 'stroke-width': 2 }, s);
+      el('circle', { cx: X(i), cy: Y(p.v), r: 4.5, fill: ink, stroke: c.surface, 'stroke-width': 2 }, s);
     });
     text(s, X(pts.length - 1) + 10, Y(last.v) + 4, opts.yfmtLong(last.v), { fill: c.ink, 'font-size': 14, 'font-weight': 650 });
     text(s, X(pts.length - 1) + 10, Y(last.v) + 21, last.label, { fill: c.ink2, 'font-size': 12.5 });
-    text(s, X(0) + 8, Y(first.v) - 10, `${opts.yfmtLong(first.v)}, ${first.label}`, { fill: c.ink, 'font-size': 13.5, 'font-weight': 600 });
+    // a rising line would run through a label set above its first point, so put that label below
+    const firstY = pts.length > 1 && pts[1].v > first.v ? Y(first.v) + 22 : Y(first.v) - 10;
+    text(s, X(0) + 8, firstY, `${opts.yfmtLong(first.v)}, ${first.label}`, { fill: c.ink, 'font-size': 13.5, 'font-weight': 600 });
     if (opts.deltaNote) text(s, X(pts.length - 1) + 10, Y(last.v) + 38, opts.deltaNote, { fill: c.ink2, 'font-size': 12.5 });
     if (opts.peakKey) {
       const pi = pts.findIndex((p) => p.key === opts.peakKey);
       if (pi > 0) {
-        el('circle', { cx: X(pi), cy: Y(pts[pi].v), r: 4.5, fill: c.accent, stroke: c.surface, 'stroke-width': 2 }, s);
+        el('circle', { cx: X(pi), cy: Y(pts[pi].v), r: 4.5, fill: ink, stroke: c.surface, 'stroke-width': 2 }, s);
         text(s, X(pi), Y(pts[pi].v) - 12, opts.peakLabel, { fill: c.ink, 'font-size': 13.5, 'font-weight': 600, 'text-anchor': 'end' });
       }
     }
     // crosshair
     const cross = el('line', { x1: 0, x2: 0, y1: m.t, y2: H - m.b, stroke: c.ink2, 'stroke-width': 1, opacity: 0 }, s);
-    const dot = el('circle', { r: 5, fill: c.accent, stroke: c.surface, 'stroke-width': 2, opacity: 0 }, s);
+    const dot = el('circle', { r: 5, fill: ink, stroke: c.surface, 'stroke-width': 2, opacity: 0 }, s);
     const hit = el('rect', { x: m.l, y: m.t, width: w - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, s);
     hit.setAttribute('tabindex', '0');
     let fi = pts.length - 1;
@@ -224,7 +229,8 @@
       if (v === 62.5) return;
       text(s, X(v), H - m.b + 18, v + '%', { fill: c.ink2, 'font-size': 12.5, 'text-anchor': 'middle' });
     });
-    text(s, (m.l + w - m.r) / 2, H - 6, 'Identified student percentage (ISP): share of students certified for free meals without an application', { fill: c.ink2, 'font-size': 12.5, 'text-anchor': 'middle' });
+    const axisTitle = w < 640 ? 'School\u2019s identified student percentage (ISP)' : 'Identified student percentage (ISP): share of students certified for free meals without an application';
+    text(s, (m.l + w - m.r) / 2, H - 6, axisTitle, { fill: c.ink2, 'font-size': 12.5, 'text-anchor': 'middle' });
     // gap area between free rate and federal line
     let top = '', bot = '';
     const steps = 90;
@@ -347,8 +353,10 @@
       }
       const lab = fmtRangeM(t.lo, t.hi);
       const lw = measure(lab, 13.5, 650);
-      const bx = X(b);
-      if (bx + 8 + lw < w) text(s, bx + 8, y + barH / 2 + 5, lab, { fill: c.ink, 'font-size': 13.5, 'font-weight': 650 });
+      // keep the label clear of the budget line: if it would cross it, start just past the line
+      let bx = X(b) + 8;
+      if (bx < X(B) + 4 && bx + lw > X(B) - 4) bx = X(B) + 8;
+      if (bx + lw < w) text(s, bx, y + barH / 2 + 5, lab, { fill: c.ink, 'font-size': 13.5, 'font-weight': 650 });
       else text(s, X(a) - 8, y + barH / 2 + 5, lab, { fill: c.ink, 'font-size': 13.5, 'font-weight': 650, 'text-anchor': 'end' });
       const hit = el('rect', { x: 0, y: top + i * rowH, width: w, height: rowH, fill: 'transparent' }, s);
       hover(hit, () => [`${lab} a year`, `${t.name}: ${fmtInt(t.sites)} schools, ${fmtInt(t.students)} students`, `Running total ${fmtRangeM(t.cum_lo, t.cum_hi)}`], mark);

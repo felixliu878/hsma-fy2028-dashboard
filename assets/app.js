@@ -64,7 +64,7 @@
     // 2. CEP schools trend
     const cep = T.cep.map((d, i) => ({ key: d[0], v: d[1], label: d[0], tick: (i % 2 === 0 && i < T.cep.length - 2) || i === T.cep.length - 1 ? d[0] : '' }));
     K.line($('chart-cep'), cep, {
-      height: 280, ymin: 0, ymax: 2500, yticks: [0, 500, 1000, 1500, 2000, 2500], right: 120,
+      tone: 'ink', height: 280, ymin: 0, ymax: 2500, yticks: [0, 500, 1000, 1500, 2000, 2500], right: 120,
       yfmt: (v) => fi(v), yfmtLong: (v) => fi(v) + ' schools',
       deltaNote: '−47 from 2024–25', peakKey: '2024–25', peakLabel: '2,393 in 2024–25',
       tipExtra: (p, pts) => { const i = pts.indexOf(p); if (!i) return ''; const d = p.v - pts[i - 1].v; return `${d >= 0 ? '+' : '−'}${fi(Math.abs(d))} from the year before`; },
@@ -77,7 +77,7 @@
     });
     const s0 = snap[0].v, sN = snap[snap.length - 1].v;
     K.line($('chart-snap'), snap, {
-      height: 300, ymin: 0, ymax: 2000000, yticks: [0, 500000, 1000000, 1500000, 2000000],
+      tone: 'ink', height: 300, ymin: 0, ymax: 2000000, yticks: [0, 500000, 1000000, 1500000, 2000000],
       yfmt: (v) => v === 0 ? '0' : (v / 1e6) + 'M', yfmtLong: (v) => (v / 1e6).toFixed(2) + ' million',
       marks: [{ key: '2025-07', label: 'July 2025: H.R. 1 signed' }],
       deltaNote: `−${fi(Math.round((s0 - sN) / 1000) * 1000)} (−${Math.round((1 - sN / s0) * 100)}%)`,
@@ -204,7 +204,7 @@
     const s = summarize(list);
     out.appendChild(h('p', { class: 'dname', text: title }));
     const first = list[0];
-    if (exact || new Set(list.map((r) => r[I.district])).size === 1) out.appendChild(h('p', { class: 'dline', text: `${first[I.county]} County · ${first[I.region]}` }));
+    if (exact || new Set(list.map((r) => r[I.district])).size === 1) out.appendChild(h('p', { class: 'dline', text: `${first[I.county]} County, ${first[I.region]}` }));
     const sum = h('div', { class: 'dsum' }, [
       tile('Schools', fi(s.schools), `${fi(s.students)} students`),
       tile('In schools the $67M fully funds', fi(s.t13s), s.t13n ? `students in ${plural(s.t13n, 'school', 'schools')}` : 'no schools in tiers 1–3'),
@@ -265,7 +265,8 @@
     secs.forEach((s) => s && io.observe(s));
   }
 
-  renderCharts();
+  // draw once the web font is ready, so label widths are measured in the real typeface
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(renderCharts);
   renderTables();
   initLookup();
   initNav();
