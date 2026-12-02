@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this data brief: audience, story, and AI role | HSMA FY2028</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .doc { max-width: 760px; }
+  .doc h2 { margin-top: 8px; }
+  .doc h3 { margin-top: 22px; font-size: 19px; }
+  .doc p { margin: 12px 0 0; }
+  .doc ul { margin: 8px 0 0; padding-left: 22px; }
+  .doc li { margin: 5px 0; }
+  .wc { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+  .story td:first-child { font-weight: 650; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">← Healthy School Meals for All · FY2028</a>
+    <nav aria-label="Sections">
+      <a href="#audience">Audience statement</a>
+      <a href="#story">Story structure</a>
+      <a href="#role">Role declaration</a>
+      <a href="#sifa">sIfA</a>
+      <a href="docs/Liu_Style_Sheet_Final.pdf">Style sheet</a>
+      <a href="docs/SKILL.md">SKILL.md</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="chapter doc" id="audience">
+  <p class="kicker">Felix Liu · PPHA 36640 · Final artifact: dashboard / data brief</p>
+  <h2>Audience statement</h2>
+  <p class="wc" data-wc="audience-body"></p>
+  <div id="audience-body">
+  <p><strong>Reader.</strong> Governor JB Pritzker, re-elected on November 3 to a third term, and Alexis Sturm, director of the Governor’s Office of Management and Budget (GOMB), which is building the FY2028 budget the governor presents on February 17, 2027. The governor decides whether Healthy School Meals for All gets a line; GOMB turns that decision into appropriation language. Both read numbers quickly and skim.</p>
+  <p><strong>What they believe.</strong> Feeding children is a state responsibility. The governor signed the law in 2023, made affordability his 2026 theme (“everything is just too damned expensive”), and blames federal policy for state strain.</p>
+  <p><strong>What they resist.</strong> A new ongoing line in a year GOMB projects a $2.4 billion gap; its November report warns that new base spending will “amplify” the pressure. Open-ended costs like Colorado’s. Test-score promises. Anything that looks like a Chicago program.</p>
+  <p><strong>What they need.</strong> A number they can defend, with its assumptions beside it; proof the cost is capped and federal money comes first; a fallback; a report before FY2029; and a reason to act now, which Effingham’s story supplies.</p>
+  <p><strong>Where it appears.</strong> A link GOMB’s education budget analyst can forward to the director and the governor’s senior staff during budget development, December through February, and open in a briefing. The school lookup answers the question every legislator will ask: what does my district get?</p>
+  </div>
+</section>
+
+<section class="chapter doc" id="story">
+  <h2>How the page tells the story</h2>
+  <p>The dashboard scrolls through the five elements of story structure from Week 6. The bottom-line box comes first because a budget office reads the ask before the story (style sheet D1); the story then earns it.</p>
+  <table class="story" style="margin-top:14px">
+    <thead><tr><th>Element</th><th>Section</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Opening scene</td><td>1 · Effingham</td><td>May 2023: the food service director expects to be “reimbursed for every breakfast … and every lunch.” August 2025: the board brings prices back, “in the hole.” In the same five schools, 1,077 students now pay full price.</td></tr>
+      <tr><td>Progressive complications</td><td>2 · The squeeze</td><td>CEP schools dip for the first time in 12 years, and the ones leaving have the widest gap; SNAP enrollment falls 27 percent; lower ISPs widen the gap at renewal; the law that pays the gap has never been funded.</td></tr>
+      <tr><td>Crisis</td><td>3 · The decision</td><td>A $2.4 billion gap and GOMB’s own warning against new ongoing spending, against families paying again. Neither option is free.</td></tr>
+      <tr><td>Climax</td><td>4 · What $67M buys</td><td>The ladder: the $67 million line clears all 1,036 CEP schools below the free rate, where federal money pays 79 percent and two-thirds of the students are outside Cook County.</td></tr>
+      <tr><td>Resolution</td><td>5 · The plan, and the lookup</td><td>The recommendation, its conditions, and a fallback; the story returns to Champaign and Effingham with what $67 million would do for each, in dollars; a February 2028 report decides FY2029. The lookup lets the reader find their own school.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter doc" id="role">
+  <h2>Role declaration with defense</h2>
+  <p class="wc" data-wc="role-body"></p>
+  <div id="role-body">
+  <p>I built this dashboard with Claude (Anthropic’s Opus 5.5, running in Claude Code with access to my course folder). Claude played five roles.</p>
+  <p><strong>Research assistant under source gating.</strong> Two research agents ran in parallel: one on budget and political news since my October memo, one on SNAP data, CEP trends, and a real school to open the story. Every fact had to come back with a URL and a verbatim quote; anything unconfirmed was labeled UNVERIFIED and left out. That rule changed the story. The sources showed that Effingham’s board brought back meal prices in August 2025, before most SNAP losses, so the page cannot blame SNAP for Effingham. It now says the reimbursement gap pushed schools out first and SNAP cuts widen it.</p>
+  <p><strong>Analyst.</strong> Claude reused my memo’s cost model unchanged and wrote a script that sorts every Illinois school into the law’s tiers, so the dashboard and the memo’s Table 1 agree. Matching ISBE’s 2023–24 and 2025–26 files turned up the 22 schools that left CEP, Effingham among them.</p>
+  <p><strong>Builder.</strong> Claude wrote the page, charts, and school lookup in plain HTML and JavaScript, following a data-visualization checklist: one accent color, claim titles, a table behind every chart.</p>
+  <p><strong>Drafter.</strong> Claude drafted the page text from my memo and the new evidence, against my style sheet.</p>
+  <p><strong>Test reader.</strong> I ran my editor skill on the draft in a separate session and revised from its findings. It caught a county-coding error my memo shared, which had counted DuPage schools as downstate.</p>
+  <p><strong>What I did not delegate:</strong></p>
+  <ul>
+    <li>the reader, the policy, the $67 million ask, and the federal-first argument, from my memo and reader profile;</li>
+    <li>the rules the draft was written and judged against, my style sheet and editor skill;</li>
+    <li>keeping Effingham as the opening once the sources showed its exit was about reimbursement, not SNAP;</li>
+    <li>final accountability for every number and quotation, which I checked against its source.</li>
+  </ul>
+  <p><strong>Why this division serves this reader and format.</strong> A dashboard is mostly build work: data processing, chart geometry, code. Claude does that fast, and its mistakes there are visible: a chart renders or it does not, and a total matches Table 1 or it does not. What moves a governor is not build work. It is which number to defend, which objection to concede, and which story makes a budget office care. Those calls stayed with me. Source gating mattered more here than in the memo, because a dashboard repeats each number in a headline, a chart, a caption, and a lookup, so one wrong figure would surface everywhere.</p>
+  <p><strong>Looking back.</strong> For my memo, Claude drafted the whole document from one all-purpose skill, and I checked it afterward. Since then I have split the jobs apart. Research runs under quote-or-cut rules, every number comes from one script instead of the drafting model, and critique comes from a separate session using a skill that is not allowed to rewrite. The biggest change is that I now treat Claude’s narrative instincts as hypotheses. The first framing tied Effingham to the SNAP cuts; the sources showed its exit came first, and the honest version is a better argument for HSMA, because the gap HSMA pays is what pushed Effingham out. Week 9 sharpened the same habit: Kevin Fagan’s advice to let people speak for themselves is why the opening quotes Effingham’s own officials instead of paraphrasing them. What I will carry forward is that split: generate fast, verify against the source, and keep the reader, the ask, and every claim of cause for myself.</p>
+  </div>
+</section>
+
+<section class="chapter doc" id="sifa">
+  <h2>Statement of Intellectual Fellowship and Accountability (sIfA)</h2>
+  <p>Who led each part of the work, and how much of it AI did. Tool for every AI row: Claude Opus 5.5 in Claude Code.</p>
+  <table style="margin-top:12px">
+    <thead><tr><th>Role</th><th>Lead</th><th>AI share</th><th>How AI was used</th></tr></thead>
+    <tbody>
+      <tr><td>Reader, policy, and ask</td><td>Felix</td><td>None this round</td><td>Carried over from my October memo and reader profile.</td></tr>
+      <tr><td>Evidence search</td><td>Claude</td><td>High</td><td>Two research agents; every fact returned with a URL and verbatim quote, or marked UNVERIFIED and dropped.</td></tr>
+      <tr><td>Data analysis</td><td>Claude</td><td>High</td><td>Script reusing my memo’s cost model; matched ISBE files to find schools that left CEP.</td></tr>
+      <tr><td>Story structure and opening</td><td>Felix and Claude</td><td>Medium</td><td>Claude found Effingham in the data and proposed the five-section arc; I kept it after the sources changed its cause.</td></tr>
+      <tr><td>Page build: code, charts, lookup</td><td>Claude</td><td>High</td><td>HTML, CSS, and JavaScript written by Claude, checked in the browser.</td></tr>
+      <tr><td>Page text</td><td>Claude</td><td>High</td><td>Drafted from my memo against my style sheet.</td></tr>
+      <tr><td>Review against my style sheet</td><td>Claude (my skill)</td><td>High</td><td>My felix-policy-editor skill, run in a separate session; it diagnoses and may not rewrite.</td></tr>
+      <tr><td>Source checking and final approval</td><td>Felix</td><td>Low</td><td>I checked every figure and quotation against its source before submitting.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="sources">
+  <p><a href="index.html">← Back to the dashboard</a> · <a href="docs/Liu_Style_Sheet_Final.pdf">Style sheet (final, with changelog)</a> · <a href="docs/SKILL.md">SKILL.md (final, with changelog)</a></p>
+</footer>
+</main>
+<script>
+  // Word counts for the two assignment pieces, shown so the limits are easy to check.
+  document.querySelectorAll('[data-wc]').forEach(function (n) {
+    var body = document.getElementById(n.getAttribute('data-wc'));
+    var words = body.innerText.trim().split(/\s+/).length;
+    n.textContent = words + ' words';
+  });
+</script>
+</body>
+</html>
